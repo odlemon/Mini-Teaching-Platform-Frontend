@@ -1,0 +1,6 @@
+#!/bin/sh
+commit_msg_file="$1"
+[ -f "$commit_msg_file" ] || exit 0
+tmp="${commit_msg_file}.strip"
+sed '/^[[:space:]]*Made-with:[[:space:]]*Cursor[[:space:]]*$/d' "$commit_msg_file" > "$tmp" && mv "$tmp" "$commit_msg_file"
+exit 0
